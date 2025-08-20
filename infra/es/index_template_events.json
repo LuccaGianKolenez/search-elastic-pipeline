@@ -1,0 +1,54 @@
+{
+  "index_patterns": ["events-v1*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "analysis": {
+        "filter": {
+          "pt_stop": { "type": "stop", "stopwords": "_portuguese_" },
+          "pt_stemmer": { "type": "stemmer", "language": "light_portuguese" },
+          "edge_ngram_filter": { "type": "edge_ngram", "min_gram": 2, "max_gram": 15 }
+        },
+        "analyzer": {
+          "pt_text": {
+            "type": "custom",
+            "tokenizer": "standard",
+            "filter": ["lowercase", "pt_stop", "pt_stemmer"]
+          },
+          "autocomplete": {
+            "type": "custom",
+            "tokenizer": "standard",
+            "filter": ["lowercase", "edge_ngram_filter"]
+          }
+        }
+      }
+    },
+    "mappings": {
+      "dynamic": "false",
+      "properties": {
+        "id": { "type": "keyword" },
+        "ts": { "type": "date" },
+        "source": { "type": "keyword" },
+        "status": { "type": "keyword" },
+        "amount": { "type": "double" },
+        "tags": { "type": "keyword" },
+        "customer_id": { "type": "keyword" },
+        "category": { "type": "keyword" },
+        "city": { "type": "keyword" },
+        "geo": { "type": "geo_point" },
+        "title": {
+          "type": "text",
+          "analyzer": "pt_text",
+          "fields": {
+            "kw": { "type": "keyword" },
+            "auto": { "type": "text", "analyzer": "autocomplete", "search_analyzer": "pt_text" }
+          }
+        },
+        "description": { "type": "text", "analyzer": "pt_text" },
+        "rank": { "type": "rank_feature" }
+      }
+    }
+  },
+  "priority": 50,
+  "_meta": { "owner": "lucca", "version": 1 }
+}
