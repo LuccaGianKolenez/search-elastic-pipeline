@@ -1,0 +1,15 @@
+{
+  "id": "evt_123",
+  "ts": "2025-08-20T22:10:00Z",
+  "source": "orders",
+  "status": "paid",
+  "amount": 199.9,
+  "tags": ["promo", "mobile"],
+  "customer_id": "c_889",
+  "category": "electronics",
+  "city": "Ribeirao Preto",
+  "geo": "-21.1775,-47.8103",
+  "title": "Compra de smartphone",
+  "description": "Cliente adquiriu smartphone com desconto relâmpago",
+  "rank": 3.2
+}
