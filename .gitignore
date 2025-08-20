@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+# Node/General
+node_modules/
+dist/
+# Docker
+.esdata/
+# Editors
+.vscode/
+.idea/
