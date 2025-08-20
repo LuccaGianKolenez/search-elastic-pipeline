@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "Search Elastic Pipeline",
+    "_postman_id": "7d9d8a1c-3c8e-4f4e-9189-7a7b4d3b8f2a",
+    "description": "Cole\u00e7\u00e3o para validar a API (FastAPI) integrada ao Elasticsearch: health, busca textual com filtros/pagina\u00e7\u00e3o, agrega\u00e7\u00f5es, sugest\u00e3o/autocomplete e m\u00e9tricas.\nInclui testes b\u00e1sicos de contrato/shape e exemplos de uso.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "index",
+      "value": "events-v1"
+    },
+    {
+      "key": "q",
+      "value": "smartphone"
+    },
+    {
+      "key": "category",
+      "value": "electronics"
+    },
+    {
+      "key": "status",
+      "value": "paid"
+    },
+    {
+      "key": "prefix",
+      "value": "pro"
+    },
+    {
+      "key": "field",
+      "value": "category"
+    }
+  ],
+  "item": [
+    {
+      "name": "00 - Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Tem propriedade ok (boolean)', () => pm.expect(json).to.have.property('ok'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 - Search (texto + filtros + pagina\u00e7\u00e3o)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/search?q={{q}}&category={{category}}&status={{status}}&size=5&from=0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "{{q}}"
+            },
+            {
+              "key": "category",
+              "value": "{{category}}"
+            },
+            {
+              "key": "status",
+              "value": "{{status}}"
+            },
+            {
+              "key": "size",
+              "value": "5"
+            },
+            {
+              "key": "from",
+              "value": "0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "02 - Agg (agrega\u00e7\u00e3o por campo)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/agg?field={{field}}"
+      }
+    },
+    {
+      "name": "03 - Suggest (autocomplete)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/suggest?prefix={{prefix}}"
+      }
+    },
+    {
+      "name": "04 - Metrics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/metrics"
+      }
+    }
+  ]
+}
